@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Browser extensions manager UI</title>
+    <style>
+      body {
+        background-color: #edf7fa;
+        width: 85%;
+        margin: 0 auto 0 auto;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+      }
+      .dark {
+        background-color: #1e2534;
+        color: #edf7fa;
+      }
+      nav {
+        border: 0px solid;
+        background-color: #fcfdff;
+        border-radius: 20px;
+        padding: 12px 20px;
+        margin-top: 3%;
+      }
+      .nav-dark {
+        background-color: #384560;
+      }
+      .iconMoon {
+        display: flex;
+        float: right;
+        vertical-align: bottom;
+        cursor: pointer;
+        background-color: #fafafc;
+        padding: 20px;
+        margin-top: 3px;
+        border-radius: 12px;
+        background-image: url(./assets/images/icon-moon.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: 1;
+      }
+      .iconMoon:hover {
+        background-color: #c5c4c4;
+      }
+      .iconMoon-dark {
+        display: flex;
+        background-color: #1e2534;
+        color: white;
+        padding: 20px;
+        margin-top: 3px;
+        border-radius: 12px;
+        background-image: url(./assets/images/icon-sun.svg);
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: 2;
+      }
+      .iconMoon-dark:hover {
+        background-color: #2c364d;
+      }
+      .containtHeader {
+        line-height: 6rem;
+        align-items: center; 
+      }
+      h2,
+      ul,
+      li {
+        display: inline;
+      }
+
+      ul {
+        padding: 0;
+        margin: 0;
+        float: right;
+      }
+      li {
+        border: 1px solid rgb(172, 172, 172); 
+        border-radius: 18px;
+        padding: 8px 18px;
+        margin: 0 4px;
+        /* background-color: #fcfdff; */
+        vertical-align: top;
+        cursor: pointer;
+      }
+      .li-dark {
+        background-color: #2e344b;
+      }
+      .li-dark:hover {
+        color: #3b3b3b;
+      }
+      .list-active {
+        background-color: #c7231a;
+      }
+      .list-active:hover,
+      li:hover {
+        background-color: #df4740;
+        color: #fafafc;
+      }
+      .container {
+        display: grid;
+        grid-template-columns: 32% 32% 32%;
+        grid-template-rows: auto;
+        gap: 2%;
+        margin-bottom:8rem; 
+      }
+
+      .card {
+        border-radius: 20px;
+        background-color: #fcfdff;
+        padding: 5%;
+        box-shadow: 1px 1px 4px #c7c7c7;
+      }
+      .card-dark {
+        background-color: #1e2534;
+      }
+      .imgAndh3 {
+        display: grid;
+        grid-template-columns: 25% 70%;
+        margin-bottom: 10%;
+      }
+      .articleTitles h3,
+      p {
+        margin: 5px;
+      }
+      p {
+        font-size: 85%;
+      }
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      button {
+        border-radius: 20px;
+        border: 0.1px solid #646464;
+        background-color: #fcfdff;
+        padding: 8px 10px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
+          sans-serif;
+      }
+      button:hover {
+        background-color: #c62019;
+        color: #fcfdff;
+      }
+      .button-dark {
+        background-color: #1e2534;
+        color: #fcfdff;
+      }
+      .button-dark:hover {
+        background-color: #c62019;
+        color: #3b3b3b;
+      }
+      /* copy paste https://www.w3schools.com/howto/tryit.asp?filename=tryhow_css_switch */
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px; /* ↓ from 60px */
+        height: 22px; /* ↓ from 34px */
+        vertical-align: bottom;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 16px; /* ↓ from 26px */
+        width: 16px; /* ↓ from 26px */
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        -webkit-transition: 0.4s;
+        transition: 0.4s;
+      }
+
+      input:checked + .slider {
+        background-color: #c62019;
+      }
+
+      input:focus + .slider {
+        box-shadow: 0 0 1px #c62019;
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(18px); /* Adjusted from 26px */
+      }
+
+      .slider.round {
+        border-radius: 22px;
+      }
+
+      .slider.round:before {
+        border-radius: 50%;
+      }
+      .attribution{
+        text-align: center;
+      }
+      @media  screen and (max-width: 1000px ) {
+        p{
+          font-size: 70%;
+          margin: 0;
+        }
+        h3{
+          font-size: 90%;
+        }
+        .imgAndh3 > img{ 
+          height: 45px;
+          width: 45px; 
+        }
+        .imgAndh3{
+          grid-template-columns: 30% 70%;
+          align-items: center; 
+        }
+      }
+      @media  screen and (max-width: 830px ) {
+        h3{
+          font-size: 80%;
+        }
+      }
+      @media  screen and (max-width: 680px ) {
+        .container{
+          grid-template-columns: 50% 50%; 
+        }
+      }
+      @media  screen and (max-width: 520px ) {
+        h2{
+          display: block;
+          margin: 0;
+        }
+        ul{
+          float: none; 
+        }
+        .containtHeader{
+          line-height: 4rem;
+        }
+      }
+      @media  screen and (max-width: 420px ) {
+        .container{
+          grid-template-columns: 100%;
+          margin-bottom: 28rem; 
+        }
+      } 
+    </style>
+  </head>
+  <body>
+    <nav>
+      <img src="./assets/images/logo.svg" alt="logo" class="logo" />
+      <img class="iconMoon" onclick="darkMode()" />
+    </nav>
+    <div class="containtHeader">
+      <h2 class="extension">Extensions List</h2>
+      <ul>
+        <li class="all">All</li>
+        <li class="active">Active</li>
+        <li class="inactive">Inactive</li>
+      </ul>
+    </div>
+
+    <!-- If you plan to use the JSON file to populate the data dynamically, you can delete the content below -->
+
+    <div class="container">
+      <div class="card">
+        <div class="imgAndh3">
+          <img src="./assets/images/logo-devlens.svg" alt="logo-devlens" />
+          <div class="articleTitles">
+            <h3>DevLens</h3>
+            <p>
+              Quickly inspect page layouts and visualize element boundaries.
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img src="./assets/images/logo-style-spy.svg" alt="ogo-style-spy" />
+          <div class="articleTitles">
+            <h3>StyleSpy</h3>
+            <p>Instantly analyze and copy CSS from any webpage element.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-speed-boost.svg"
+            alt="logo-speed-boost"
+          />
+          <div class="articleTitles">
+            <h3>SpeedBoost</h3>
+            <p>Optimizes browser resource usage to accelerate page loading.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-json-wizard.svg"
+            alt="logo-json-wizard"
+          />
+          <div class="articleTitles">
+            <h3>JSONWizard</h3>
+            <p>Formats, validates, and prettifies JSON responses in-browser.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-tab-master-pro.svg"
+            alt="logo-tab-master-pro"
+          />
+          <div class="articleTitles">
+            <h3>TabMaster Pro</h3>
+            <p>Organizes browser tabs into groups and sessions.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-viewport-buddy.svg"
+            alt="logo-viewport-buddy"
+          />
+          <div class="articleTitles">
+            <h3>ViewportBuddy</h3>
+            <p>
+              Simulates various screen resolutions directly within the browser.
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-markup-notes.svg"
+            alt="logo-markup-notes"
+          />
+          <div class="articleTitles">
+            <h3>Markup Notes</h3>
+            <p>
+              Enables annotation and notes directly onto webpages for
+              collaborative debugging.
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-grid-guides.svg"
+            alt="logo-grid-guides"
+          />
+          <div class="articleTitles">
+            <h3>GridGuides</h3>
+            <p>
+              Overlay customizable grids and alignment guides on any webpage.
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-palette-picker.svg"
+            alt="logo-palette-picker"
+          />
+          <div class="articleTitles">
+            <h3>Palette Picker</h3>
+            <p>Instantly extracts color palettes from any webpage.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-link-checker.svg"
+            alt="logo-link-checker"
+          />
+          <div class="articleTitles">
+            <h3>LinkChecker</h3>
+            <p>Scans and highlights broken links on any page.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-dom-snapshot.svg"
+            alt="logo-dom-snapshot"
+          />
+          <div class="articleTitles">
+            <h3>DOM Snapshot</h3>
+            <p>Capture and export DOM structures quickly.</p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgAndh3">
+          <img
+            src="./assets/images/logo-console-plus.svg"
+            alt="logo-console-plus"
+          />
+          <div class="articleTitles">
+            <h3>ConsolePlus</h3>
+            <p>
+              Enhanced developer console with advanced filtering and logging.
+            </p>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button>Remove</button>
+          <label class="switch">
+            <input type="checkbox"  />
+            <span class="slider round"></span>
+          </label> 
+        </div>
+      </div>
+    </div>
+    <div class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Zelalem Legessee</a>.
+    </div>
+    <script src="./scrypt.js"></script>
+  </body>
+</html>
